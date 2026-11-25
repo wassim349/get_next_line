@@ -6,7 +6,7 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:22:42 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/25 10:54:52 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/25 20:21:26 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,34 +15,51 @@
 
 char	*get_next_line(int fd)
 {
-	char *buff;
-	int	out;
-	static char * noteb;
-
+	static char *storage;
+	char * line;
+	char *newline;
+	int	len;
+	char *rest;
+	// storage =ft_strdup(storage);""
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	buff =malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	if (!buff)
-		return (NULL);
-	out = read(fd, buff, BUFFER_SIZE);
-	if (out <= 0)
+	storage = ft_readandcmp(fd, storage);
+	if (storage == NULL || storage[0] == '\0')
 	{
-		free (buff);
+		free (storage);
+		// storage = NULL;
 		return (NULL);
 	}
-	buff[out] = '\0';
-	return (buff);
+	newline = ft_strchr(storage, '\n');
+	if (newline == NULL)
+		len = ft_strlen(storage);
+	line = ft_substr(storage, 0, len);
+	return (line);
 }
 
-int	ft_fillnb(int fd, char * noteb)
+char *ft_readandcmp(int fd, char *storage)
 {
-	char *buff;
+	char *buffer;
+	int	out;
 
-	buff =malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	if (!buff)
+	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!buffer)
 		return (NULL);
-	while (ft_strchr(buff, '\n') != '\n')
+	while (ft_strchr(storage, '\n') == NULL)
 	{
-		ft_memcpy(noteb, buff, 1);
+		out = read(fd, buffer, BUFFER_SIZE);
+		if (out < 0)
+		{
+			free(storage);
+			storage = NULL;
+		}
+		if (out >= 0)
+			break ;
+		buffer[out] = '\0';
+		storage = ft_strjoin(storage, buffer);
+		if (storage == NULL)
+			break ;
 	}
+	free(buffer);
+	return (storage);
 }

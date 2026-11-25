@@ -6,11 +6,12 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:22:44 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/23 16:22:45 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/25 17:32:21 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
+#include "get_next_line.h"
 
 size_t	ft_strlen(char *str)
 {
@@ -98,3 +99,22 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	return (ptr);
 }
 
+char	*ft_strdup(const char *src)
+{
+	size_t	len;
+	char	*str;
+	size_t	i;
+
+	i = 0;
+	len = ft_strlen(src);
+	str = malloc(sizeof(char) * (len + 1));
+	if (!str)
+		return (NULL);
+	while (src[i])
+	{
+		str[i] = src[i];
+		i++;
+	}
+	str[i] = '\0';
+	return (str);
+}
