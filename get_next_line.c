@@ -16,24 +16,29 @@
 char	*get_next_line(int fd)
 {
 	static char *storage;
-	char * line;
+	char *line;
 	char *newline;
-	int	len;
+	size_t	len;
 	char *rest;
-	// storage =ft_strdup(storage);""
+
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	storage = ft_readandcmp(fd, storage);
 	if (storage == NULL || storage[0] == '\0')
 	{
 		free (storage);
-		// storage = NULL;
+		storage = NULL;
 		return (NULL);
 	}
 	newline = ft_strchr(storage, '\n');
 	if (newline == NULL)
 		len = ft_strlen(storage);
+	else
+		len = ft_strlen(newline);
 	line = ft_substr(storage, 0, len);
+	rest = ft_substr(storage, len, ft_strlen(storage) - len);
+	free (storage);
+	storage = rest;
 	return (line);
 }
 
@@ -51,10 +56,9 @@ char *ft_readandcmp(int fd, char *storage)
 		if (out < 0)
 		{
 			free(storage);
+			free(buffer);
 			storage = NULL;
 		}
-		if (out >= 0)
-			break ;
 		buffer[out] = '\0';
 		storage = ft_strjoin(storage, buffer);
 		if (storage == NULL)
