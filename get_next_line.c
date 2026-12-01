@@ -18,7 +18,7 @@ char	*get_next_line(int fd)
 	static char *storage;
 	char *line;
 	char *newline;
-	size_t	len;
+	int	len;
 	char *rest;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
@@ -34,7 +34,7 @@ char	*get_next_line(int fd)
 	if (newline == NULL)
 		len = ft_strlen(storage);
 	else
-		len = ft_strlen(newline);
+		len = newline - storage + 1;
 	line = ft_substr(storage, 0, len);
 	rest = ft_substr(storage, len, ft_strlen(storage) - len);
 	free (storage);
@@ -47,17 +47,19 @@ char *ft_readandcmp(int fd, char *storage)
 	char *buffer;
 	int	out;
 
+	out = 1;
 	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buffer)
 		return (NULL);
-	while (ft_strchr(storage, '\n') == NULL)
+	while (ft_strchr(storage, '\n') == NULL && out > 0)
 	{
 		out = read(fd, buffer, BUFFER_SIZE);
 		if (out < 0)
 		{
 			free(storage);
 			free(buffer);
-			storage = NULL;
+			// storage = NULL;
+			return (NULL);
 		}
 		buffer[out] = '\0';
 		storage = ft_strjoin(storage, buffer);
