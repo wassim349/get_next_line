@@ -6,17 +6,20 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:22:44 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/25 17:32:21 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:49:57 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include <stdlib.h>
 #include "get_next_line.h"
 
-size_t	ft_strlen(char *str)
+size_t	ft_strlen(const char *str)
 {
 	size_t	i;
 
+	if (!str)
+		return (0);
 	i = 0;
 	while (str[i])
 		i++;
@@ -28,6 +31,8 @@ char	*ft_strchr(const char *str, int s)
 	char	ch;
 	int		i;
 
+	if (!str)
+		return (NULL);
 	ch = (unsigned char) s;
 	i = 0;
 	while (str[i])
@@ -41,61 +46,58 @@ char	*ft_strchr(const char *str, int s)
 	return (0);
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char *s1, char const *s2)
 {
 	char	*ptr;
-	size_t	len1;
-	size_t	len2;
+	size_t	i;
+	size_t	j;
 
-	if (!s1 || !s2)
-		return (NULL);
-	len1 = ft_strlen(s1);
-	len2 = ft_strlen(s2);
-	ptr = malloc(len1 + len2 + 1);
+	ptr = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!ptr)
-		return (NULL);
-	ft_memcpy(ptr, s1, len1);
-	ft_memcpy(ptr + len1, s2, len2);
-	ptr[len1 + len2] = '\0';
-	return (ptr);
-}
-
-void	*ft_memcpy(void *dest, const void *src, size_t n)
-{
-	size_t				i;
-	unsigned char		*p;
-	const unsigned char	*s;
-
-	if (!dest && !src)
-		return (NULL);
-	i = 0;
-	p = (unsigned char *)dest;
-	s = (const unsigned char *)src;
-	while (i < n)
 	{
-		p[i] = s[i];
+		free(s1);
+		return (NULL);
+	}
+	i = 0;
+	while (s1 && s1[i])
+	{
+		ptr[i] = s1[i];
 		i++;
 	}
-	return (dest);
+	j = 0;
+	while (s2 && s2[j])
+	{
+		ptr[i + j] = s2[j];
+		j++;
+	}
+	ptr[i + j] = '\0';
+	free(s1);
+	return (ptr);
 }
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*ptr;
 	size_t	s_len;
+	size_t	i;
 
 	if (!s)
-		return (0);
+		return (NULL);
 	s_len = ft_strlen(s);
 	if (start >= s_len)
-		return (ft_calloc(1, 1));
+		return (ft_strdup(""));
 	if (len > s_len - start)
 		len = s_len - start;
-	ptr = malloc(len +1);
+	ptr = malloc(len + 1);
 	if (!ptr)
-		return (0);
-	ft_memcpy(ptr, s + start, len);
-	ptr[len] = '\0';
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		ptr[i] = s[start + i];
+		i++;
+	}
+	ptr[i] = '\0';
 	return (ptr);
 }
 
