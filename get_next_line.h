@@ -6,7 +6,7 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:22:40 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/25 17:35:39 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:29:45 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 # endif
 
 #include <stdlib.h>
-#include <fcntl.h>
 #include <unistd.h>
 
 char	*get_next_line(int fd);
@@ -28,7 +27,5 @@ char	*ft_strjoin(char *s1, char const *s2);
 char	*ft_strchr(const char *str, int s);
 size_t	ft_strlen(const char *str);
 char	*ft_readandcmp(int fd, char *storage);
-char	*ft_strdup(const char *src);
-
 
 #endif

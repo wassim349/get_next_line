@@ -6,11 +6,10 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:22:44 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/25 17:32:21 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:11:53 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
 #include "get_next_line.h"
 
 size_t	ft_strlen(const char *str)
@@ -18,7 +17,7 @@ size_t	ft_strlen(const char *str)
 	size_t	i;
 
 	if (!str)
-		return (0);	
+		return (0);
 	i = 0;
 	while (str[i])
 		i++;
